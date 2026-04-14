@@ -1,0 +1,56 @@
+[36mvite v6.0.11 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 24 modules transformed.
+
+
+[31mx[39m Build failed in 327ms
+[31merror during build:
+[31m[vite:esbuild] Transform failed with 1 error:
+C:/Users/muskan/Desktop/simple project of react node mango DB/my projects/projects/funnnnn/Funbrain/frontend/src/components/music/MusicPlayer.jsx:39:10: ERROR: The symbol "favorites" has already been declared[31m
+file: [36mC:/Users/muskan/Desktop/simple project of react node mango DB/my projects/projects/funnnnn/Funbrain/frontend/src/components/music/MusicPlayer.jsx:39:10[31m
+[33m
+[33mThe symbol "favorites" has already been declared[33m
+37 |    const audioRef = useRef(null);
+38 |    const track = musicList[currentId];
+39 |    const { favorites, toggleFavorite } = useFavorites();
+   |            ^
+40 |  
+41 |    useEffect(() => {
+[31m
+    at failureErrorWithLog (C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:1476:15)
+    at C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:755:50
+    at responseCallbacks.<computed> (C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:622:9)
+    at handleIncomingPacket (C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:677:12)
+    at Socket.readFromStdout (C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:600:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)[39m
+
+
+Command failed: npx vite build
+[31mx[39m Build failed in 327ms
+[31merror during build:
+[31m[vite:esbuild] Transform failed with 1 error:
+C:/Users/muskan/Desktop/simple project of react node mango DB/my projects/projects/funnnnn/Funbrain/frontend/src/components/music/MusicPlayer.jsx:39:10: ERROR: The symbol "favorites" has already been declared[31m
+file: [36mC:/Users/muskan/Desktop/simple project of react node mango DB/my projects/projects/funnnnn/Funbrain/frontend/src/components/music/MusicPlayer.jsx:39:10[31m
+[33m
+[33mThe symbol "favorites" has already been declared[33m
+37 |    const audioRef = useRef(null);
+38 |    const track = musicList[currentId];
+39 |    const { favorites, toggleFavorite } = useFavorites();
+   |            ^
+40 |  
+41 |    useEffect(() => {
+[31m
+    at failureErrorWithLog (C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:1476:15)
+    at C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:755:50
+    at responseCallbacks.<computed> (C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:622:9)
+    at handleIncomingPacket (C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:677:12)
+    at Socket.readFromStdout (C:\Users\muskan\Desktop\simple project of react node mango DB\my projects\projects\funnnnn\Funbrain\frontend\node_modules\esbuild\lib\main.js:600:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)[39m

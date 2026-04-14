@@ -1,0 +1,219 @@
+/* Main Page Background */
+body {
+    background-color: #6cadf2; /* Light blue */
+    font-family: "Comic Sans MS", "Fredoka One", cursive, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main Heading */
+.music-heading {
+    text-align: center;
+    font-size: 50px;
+    font-weight: bold;
+    color: #0a62b9; /* Deep blue */
+    text-shadow: 3px 3px #87cefa; /* Light sky blue shadow */
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+/* Music Grid Layout */
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 30px;
+    justify-content: center;
+    background: linear-gradient(135deg, #80bfff, #d9f2ff); /* Gradient blue shades */
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    margin: 20px;
+    align-items: center;
+}
+
+/* Music Card */
+.music-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
+    cursor: pointer;
+    border: 3px solid #0073e6;
+}
+
+.music-card:hover {
+    transform: scale(1.08);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Music Poster */
+.music-poster {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+/* Song Titles */
+.music-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0057b3;
+    text-shadow: 1px 1px #87cefa;
+    margin-top: 8px;
+}
+
+/* Category Image */
+.category-icon {
+    width: 40px;
+    height: 40px;
+    margin: 5px 0;
+}
+
+/* Category Label */
+.category-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Favorite heart button on card */
+.fav-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+/* Shuffle button */
+.shuffle-btn {
+    background-color: #0088cc !important;
+    color: white !important;
+}
+
+.shuffle-btn:hover {
+    background-color: #0057b3 !important;
+}
+
+/* No favorites message */
+.no-fav {
+    text-align: center;
+    font-size: 18px;
+    color: #0057b3;
+    font-weight: bold;
+    padding: 20px;
+}
+
+/* Music card needs position relative for fav-btn */
+.music-card {
+    position: relative;
+}
+
+/* Category Button Styling */
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.category-button {
+    background-color: #ffcc00;
+    color: #333;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.category-button:hover {
+    background-color: #ffb700;
+}
+
+.category-button.active {
+    background-color: #ff6600;
+    color: white;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+  .music-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  .music-heading {
+    font-size: 36px;
+  }
+  
+  .category-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .category-button {
+    width: 100%;
+    max-width: 200px;
+    margin: 5px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .music-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .music-heading {
+    font-size: 28px;
+  }
+  
+  .music-card {
+    padding: 10px;
+  }
+  
+  .music-title {
+    font-size: 16px;
+  }
+  
+  .category-button {
+    font-size: 16px;
+    padding: 10px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .music-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .music-heading {
+    font-size: 24px;
+  }
+  
+  .category-button {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}

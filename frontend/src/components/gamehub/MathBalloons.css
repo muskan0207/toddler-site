@@ -1,0 +1,271 @@
+.math-balloon-wrapper {
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.math-game-container {
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  border: 2px solid rgba(255,255,255,0.7);
+  max-width: 800px;
+  position: relative;
+  z-index: 10;
+}
+
+.title-text {
+  font-weight: 900;
+  color: #ff4757;
+  text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+}
+
+.modern-back-btn {
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 8px 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Roadmap Styles */
+.roadmap-area {
+  position: relative;
+  height: 600px;
+  background: linear-gradient(180deg, #e1f5fe 0%, #b3e5fc 100%);
+  border-radius: 30px;
+  border: 4px solid white;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.roadmap-path-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.roadmap-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.roadmap-node.unlocked {
+  cursor: pointer;
+}
+
+.roadmap-node.unlocked:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.node-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  color: white;
+  font-weight: 900;
+  border: 4px solid white;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.roadmap-node.locked .node-icon {
+  filter: grayscale(1);
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.roadmap-node.completed .node-icon {
+  box-shadow: 0 0 20px rgba(255, 211, 42, 0.8);
+  border-color: #ffeaa7;
+}
+
+.node-title {
+  background: white;
+  padding: 5px 15px;
+  border-radius: 15px;
+  font-weight: bold;
+  color: #2d3436;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  white-space: nowrap;
+}
+
+/* Game Area Styles (previously defined) */
+.progress-path-container {
+  background: white;
+  padding: 20px;
+  border-radius: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 20px;
+  background: #dfe6e9;
+  border-radius: 10px;
+  position: relative;
+  overflow: visible;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mascot-marker {
+  position: absolute;
+  top: -25px;
+  font-size: 2.5rem;
+  transition: left 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+  z-index: 5;
+}
+
+.progress-text {
+  color: #636e72;
+  font-size: 1.1rem;
+}
+
+.game-area {
+  position: relative;
+  height: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 4px solid white;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+}
+
+.problem-board {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  padding: 15px 40px;
+  border-radius: 50px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  z-index: 20;
+}
+
+.problem-text {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #2d3436;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.balloon-sky {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.balloon-item {
+  position: absolute;
+  bottom: -150px;
+  width: 80px;
+  height: 100px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2), 0 5px 15px rgba(0,0,0,0.1);
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transition: transform 0.2s;
+}
+
+.balloon-item::before {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  filter: brightness(0.8);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.balloon-item:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.balloon-string {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  width: 2px;
+  height: 50px;
+  background: rgba(255,255,255,0.8);
+  z-index: -1;
+  border-radius: 2px;
+  transform-origin: top;
+  animation: sway 3s ease-in-out infinite alternate;
+}
+
+.balloon-number {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  z-index: 5;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100px) scale(0.9); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-700px) scale(1) rotate(-10deg); }
+}
+
+@keyframes sway {
+  0% { transform: translateX(-50%) rotate(-5deg); }
+  100% { transform: translateX(-50%) rotate(5deg); }
+}
+
+.pop-feedback {
+  position: absolute;
+  top: 40%;
+  font-size: 3rem;
+  font-weight: 900;
+  transform: translateX(-50%);
+  animation: fadeOutUp 0.8s forwards;
+  pointer-events: none;
+  z-index: 30;
+  text-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.pop-feedback.correct { color: #f1c40f; }
+.pop-feedback.wrong { color: #e74c3c; }
+
+@keyframes fadeOutUp {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -50px) scale(1.5); }
+}
+
+.win-banner {
+  background: linear-gradient(135deg, #a8ff78 0%, #78ffd6 100%);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(120, 255, 214, 0.4);
+  animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}

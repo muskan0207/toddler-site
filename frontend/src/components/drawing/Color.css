@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap');
+
+.coloring-page {
+  min-height: 100vh;
+  text-align: center;
+  font-family: "Nunito", Arial, sans-serif;
+  padding: 20px;
+  position: relative;
+  overflow-x: auto;
+}
+
+
+
+/* Title Styling */
+.title {
+  font-family: "Fredoka One", cursive;
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #2d3436;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+
+
+/* Canvas */
+.canvas-container {
+  display: inline-block;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  padding: 20px;
+  border-radius: 25px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  margin: 20px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.canvas {
+  border: 4px solid #ff6b6b;
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.canvas:hover {
+  transform: scale(1.02);
+}
+
+/* Toolbar */
+.toolbar {
+  margin: 30px auto;
+  padding: 25px;
+  background: linear-gradient(145deg, #ffffff, #f8f9fa);
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  max-width: 600px;
+  position: relative;
+  z-index: 1;
+}
+
+.brush-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 15px 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.brush-controls label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 16px;
+}
+
+.brush-slider {
+  width: 120px;
+  height: 8px;
+  border-radius: 5px;
+  background: linear-gradient(to right, #ff6b6b, #4ecdc4);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.brush-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.brush-size-display {
+  background: #ff6b6b;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 50px;
+  text-align: center;
+}
+
+.tool-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tool-btn {
+  padding: 15px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+  color: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+  font-family: "Nunito", sans-serif;
+  min-width: 100px;
+}
+
+.tool-btn:hover {
+  background: linear-gradient(145deg, #ee5a52, #ff6b6b);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+.tool-btn:active {
+  transform: translateY(0);
+}
+
+.tool-btn.active-tool {
+  background: linear-gradient(145deg, #4ecdc4, #44a08d) !important;
+  box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4) !important;
+}
+
+.tool-btn.active-tool:hover {
+  background: linear-gradient(145deg, #44a08d, #4ecdc4) !important;
+  box-shadow: 0 8px 25px rgba(78, 205, 196, 0.5) !important;
+}
+
+/* Disabled buttons */
+.tool-btn:disabled {
+  background: linear-gradient(145deg, #e9ecef, #dee2e6);
+  color: #6c757d;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.tool-btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* New Image Button */
+.new-image-btn {
+  margin: 30px auto;
+  padding: 18px 30px;
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(145deg, #feca57, #ff9ff3);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px rgba(254, 202, 87, 0.3);
+  font-family: "Nunito", sans-serif;
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.new-image-btn:hover {
+  background: linear-gradient(145deg, #ff9ff3, #feca57);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(254, 202, 87, 0.4);
+}
+
+.new-image-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+  
+  .toolbar {
+    padding: 20px;
+    gap: 20px;
+    max-width: 90%;
+  }
+  
+  .tool-buttons {
+    gap: 10px;
+  }
+  
+  .tool-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+    min-width: 80px;
+  }
+  
+  .brush-controls {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .brush-slider {
+    width: 100px;
+  }
+  
+  .canvas {
+    max-width: 90vw;
+    height: auto;
+  }
+  
+  .canvas-container {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,112 @@
+/* 🎨 Fun Background for Drawing Page */
+.drawing-container {
+  background: linear-gradient(135deg, #c095e6, #a167d4, #7440a1);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 🖍️ Fancy Heading */
+.drawing-heading {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: #5e2d89;
+  text-shadow: 3px 3px 8px rgba(94, 45, 137, 0.5);
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  padding: 15px 30px;
+  border: 4px solid #814caf;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #e0b3ff, #d1a3ff, #c499ff);
+  box-shadow: 4px 4px 10px rgba(129, 76, 175, 0.5);
+  margin-bottom: 20px;
+  width: fit-content;
+}
+
+/* 🖼️ Canvas Area */
+.canvas-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+  border: 3px dashed #814caf;
+  max-width: 90vw; /* Ensures responsiveness */
+  overflow: hidden;
+}
+
+/* ✏️ Canvas (BIGGER SIZE) */
+.drawing-canvas {
+  border: 4px solid #6a0dad;
+  border-radius: 10px;
+  background-color: white;
+  cursor: crosshair;
+  width: 600px;
+  height: 400px;
+  max-width: 100%; /* Prevents overflow on small screens */
+  max-height: 100%;
+}
+
+/* 🎛️ Buttons Section */
+.button-container {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🎨 Fun Buttons */
+.btn {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 🔍 Recognize Button */
+.btn-primary {
+  background-color: #6a0dad;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #4b0082;
+}
+
+/* 🧽 Eraser Mode */
+.btn-warning {
+  background-color: #ffcc00;
+  color: #5e2d89;
+}
+
+.btn-warning:hover {
+  background-color: #e6b800;
+}
+
+/* 🗑️ Clear Canvas */
+.btn-danger {
+  background-color: #ff4d4d;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #cc0000;
+}
+
+/* 📱 Responsive Canvas */
+@media (max-width: 768px) {
+  .drawing-canvas {
+    width: 90vw; /* Adjusts width on smaller screens */
+    height: 300px; /* Keeps height manageable */
+  }
+}

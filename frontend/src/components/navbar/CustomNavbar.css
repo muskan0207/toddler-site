@@ -1,0 +1,197 @@
+/* Navbar styling */
+.custom-navbar {
+  padding: 10px 20px;
+  height: 90px;
+}
+
+/* Logo Styling */
+.navbar-logo {
+  height: 100%;
+  max-height: 70px;
+  width: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.6s ease-in-out;
+  padding-left: 20px;
+}
+
+.navbar-logo:hover {
+  transform: rotate(360deg) scale(1.1);
+}
+
+/* Center the search bar */
+.search-bar {
+  width: 40%;
+  min-width: 250px;
+  text-align: center;
+  position: relative;
+}
+
+/* Search Results Dropdown */
+.search-results {
+  position: absolute;
+  width: 100%;
+  background: white;
+  z-index: 1000;
+  top: 50px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.search-results .list-group-item {
+  border: none;
+  padding: 10px 15px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+}
+
+.search-results .list-group-item:hover {
+  background: #ffc107;
+  color: #000;
+}
+
+/* Search result poster */
+.search-poster {
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  margin-right: 10px;
+}
+
+/* Panda button styling */
+.panda-btn {
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: transform 0.3s ease-in-out;
+  flex-shrink: 0;
+}
+
+.panda-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Navbar Icons */
+.profile-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 20px;
+}
+
+/* Move profile and shield icons slightly left */
+.user-icon {
+  margin-right: -5px;
+}
+
+.shield-icon {
+  margin-right: 15px;
+}
+
+/* Icons Styling */
+.nav-item {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  padding: 5px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.nav-item:hover {
+  transform: scale(1.1);
+}
+
+.icon {
+  font-size: 20px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.icon:hover {
+  transform: scale(1.3);
+}
+
+/* Responsive Design - Enhanced */
+@media (max-width: 992px) {
+  .search-bar {
+    width: 90%;
+    margin: 10px auto;
+  }
+  
+  .profile-icons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-item {
+    width: 100%;
+    justify-content: center;
+    margin: 5px 0;
+  }
+  
+  .custom-navbar {
+    height: auto;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-logo {
+    height: 50px;
+    max-height: 50px;
+  }
+  
+  .search-bar {
+    width: 100%;
+    min-width: 200px;
+  }
+  
+  .panda-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+  
+  .profile-icons {
+    gap: 5px;
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .custom-navbar {
+    padding: 10px;
+  }
+  
+  .navbar-logo {
+    height: 40px;
+    max-height: 40px;
+    padding-left: 10px;
+  }
+  
+  .search-bar {
+    min-width: 150px;
+  }
+  
+  .panda-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+  
+  .icon {
+    font-size: 18px;
+  }
+  
+  .nav-item {
+    font-size: 14px;
+    padding: 3px;
+  }
+}

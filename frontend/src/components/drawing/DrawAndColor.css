@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap');
+
+.draw-container {
+  min-height: 100vh;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "title title title"
+    "tools canvas controls"
+    ". . .";
+  gap: 30px;
+  font-family: "Nunito", sans-serif;
+  background: #f8f9fa;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.draw-title {
+  grid-area: title;
+  font-family: "Fredoka One", cursive;
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #2d3436;
+  text-align: center;
+  margin: 0;
+}
+
+.tool-section {
+  grid-area: tools;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: fit-content;
+  align-self: start;
+}
+
+.canvas-container {
+  grid-area: canvas;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.drawing-canvas {
+  border: 4px solid #ff6b6b;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  cursor: crosshair;
+  width: 700px;
+  height: 500px;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Nunito", sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(145deg, #4ecdc4, #44a08d);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(145deg, #44a08d, #4ecdc4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(78, 205, 196, 0.4);
+}
+
+.btn-warning {
+  background: linear-gradient(145deg, #feca57, #ff9ff3);
+  color: white;
+}
+
+.btn-warning:hover {
+  background: linear-gradient(145deg, #ff9ff3, #feca57);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(254, 202, 87, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(145deg, #a29bfe, #6c5ce7);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(145deg, #6c5ce7, #a29bfe);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(162, 155, 254, 0.4);
+}
+
+.btn-info {
+  background: linear-gradient(145deg, #74b9ff, #0984e3);
+  color: white;
+}
+
+.btn-info:hover {
+  background: linear-gradient(145deg, #0984e3, #74b9ff);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(116, 185, 255, 0.4);
+}
+
+.btn-success {
+  background: linear-gradient(145deg, #00b894, #00a085);
+  color: white;
+}
+
+.btn-success:hover {
+  background: linear-gradient(145deg, #00a085, #00b894);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 184, 148, 0.4);
+}
+
+.btn-danger {
+  background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(145deg, #ee5a52, #ff6b6b);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+.controls-section {
+  grid-area: controls;
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+  align-self: start;
+}
+
+.controls-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2d3436;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .draw-container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "tools"
+      "canvas"
+      "controls";
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .tool-section,
+  .controls-section {
+    align-self: center;
+    max-width: 600px;
+    width: 100%;
+  }
+  
+  .button-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .btn {
+    width: auto;
+    min-width: 120px;
+  }
+}
