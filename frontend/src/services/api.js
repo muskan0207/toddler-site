@@ -76,3 +76,9 @@ export const trophyAPI = {
   }, token),
   getEarned: (token) => apiCall('/trophies/earned', { method: 'GET' }, token)
 };
+
+export const userAPI = {
+  deleteAccount: (token) => apiCall('/user/delete-account', {
+    method: 'DELETE'
+  }, token)
+};

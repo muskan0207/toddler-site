@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Funbrain DFD</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', serif;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36px 20px 60px;
+  }
+  h1 { font-size: 18px; font-weight: 700; color: #111; margin-bottom: 4px; text-align: center; }
+  .subtitle { font-size: 11px; color: #888; margin-bottom: 30px; text-align: center; font-family: 'Segoe UI', sans-serif; }
+
+  .legend {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    justify-content: center; margin-bottom: 28px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #444; }
+  .l-ext   { width: 22px; height: 14px; background: #d6e8f7; border: 2px solid #7ab0d4; border-radius: 3px; }
+  .l-proc  { width: 14px; height: 14px; background: #fff3cd; border: 2px solid #e6a817; border-radius: 50%; }
+  .l-store { width: 22px; height: 14px; background: #e8f5e9; border-top: 2px solid #4caf50; border-bottom: 2px solid #4caf50; }
+
+  /* SVG canvas */
+  svg {
+    width: 860px;
+    height: 820px;
+    overflow: visible;
+  }
+
+  /* External Entity — rectangle */
+  .ext rect  { fill: #d6e8f7; stroke: #7ab0d4; stroke-width: 2; rx: 6; }
+  .ext text  { font-family: 'Times New Roman', serif; font-size: 12px; font-weight: 700; fill: #111; text-anchor: middle; dominant-baseline: middle; }
+
+  /* Process — circle */
+  .proc circle { fill: #fff3cd; stroke: #e6a817; stroke-width: 2; }
+  .proc text   { font-family: 'Times New Roman', serif; font-size: 10px; font-weight: 700; fill: #111; text-anchor: middle; dominant-baseline: middle; }
+
+  /* Data Store — open rectangle (two horizontal lines) */
+  .store line { stroke: #4caf50; stroke-width: 2; }
+  .store rect { fill: #e8f5e9; stroke: none; }
+  .store text { font-family: 'Times New Roman', serif; font-size: 10px; font-weight: 700; fill: #111; text-anchor: middle; dominant-baseline: middle; }
+
+  /* Arrows */
+  .arrow { stroke: #333; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+  .arr-label { font-family: 'Segoe UI', sans-serif; font-size: 9px; fill: #333; }
+
+  /* caption */
+  .caption { margin-top: 16px; font-size: 13px; font-weight: 700; font-family: 'Times New Roman', serif; color: #111; }
+</style>
+</head>
+<body>
+
+<h1>Funbrain — Data Flow Diagram (Level 1)</h1>
+<p class="subtitle">Shows data flow between external entities, processes and data stores</p>
+
+<div class="legend">
+  <div class="legend-item"><div class="l-ext"></div> External Entity</div>
+  <div class="legend-item"><div class="l-proc"></div> Process</div>
+  <div class="legend-item"><div class="l-store"></div> Data Store</div>
+</div>
+
+<svg id="dfd" viewBox="0 0 860 820">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <!-- ════════════════════════════════════════
+       EXTERNAL ENTITIES
+  ════════════════════════════════════════ -->
+
+  <!-- E1: Child User -->
+  <g class="ext" transform="translate(30,60)">
+    <rect x="0" y="0" width="110" height="46" rx="6"/>
+    <text x="55" y="23">CHILD USER</text>
+  </g>
+
+  <!-- E2: Parent User -->
+  <g class="ext" transform="translate(720,60)">
+    <rect x="0" y="0" width="110" height="46" rx="6"/>
+    <text x="55" y="23">PARENT USER</text>
+  </g>
+
+  <!-- E3: Clerk Auth -->
+  <g class="ext" transform="translate(30,380)">
+    <rect x="0" y="0" width="110" height="46" rx="6"/>
+    <text x="55" y="23">CLERK AUTH</text>
+  </g>
+
+  <!-- E4: YouTube API -->
+  <g class="ext" transform="translate(720,380)">
+    <rect x="0" y="0" width="110" height="46" rx="6"/>
+    <text x="55" y="23">YOUTUBE API</text>
+  </g>
+
+  <!-- ════════════════════════════════════════
+       PROCESSES  (circles, r=46)
+  ════════════════════════════════════════ -->
+
+  <!-- P1: Authenticate User  cx=220 cy=120 -->
+  <g class="proc">
+    <circle cx="220" cy="120" r="46"/>
+    <text x="220" y="112">P1</text>
+    <text x="220" y="126">Authenticate</text>
+    <text x="220" y="138">User</text>
+  </g>
+
+  <!-- P2: Load Home & Menu  cx=430 cy=80 -->
+  <g class="proc">
+    <circle cx="430" cy="80" r="46"/>
+    <text x="430" y="72">P2</text>
+    <text x="430" y="86">Load Home</text>
+    <text x="430" y="98">& Menu</text>
+  </g>
+
+  <!-- P3: Play Activity  cx=640 cy=120 -->
+  <g class="proc">
+    <circle cx="640" cy="120" r="46"/>
+    <text x="640" y="112">P3</text>
+    <text x="640" y="126">Play</text>
+    <text x="640" y="138">Activity</text>
+  </g>
+
+  <!-- P4: Save Progress  cx=220 cy=340 -->
+  <g class="proc">
+    <circle cx="220" cy="340" r="46"/>
+    <text x="220" y="332">P4</text>
+    <text x="220" y="346">Save</text>
+    <text x="220" y="358">Progress</text>
+  </g>
+
+  <!-- P5: Award Trophy  cx=430 cy=340 -->
+  <g class="proc">
+    <circle cx="430" cy="340" r="46"/>
+    <text x="430" y="332">P5</text>
+    <text x="430" y="346">Award</text>
+    <text x="430" y="358">Trophy</text>
+  </g>
+
+  <!-- P6: Fetch YouTube Videos  cx=640 cy=340 -->
+  <g class="proc">
+    <circle cx="640" cy="340" r="46"/>
+    <text x="640" y="332">P6</text>
+    <text x="640" y="346">Fetch</text>
+    <text x="640" y="358">Videos</text>
+  </g>
+
+  <!-- P7: Parent Dashboard  cx=640 cy=560 -->
+  <g class="proc">
+    <circle cx="640" cy="560" r="46"/>
+    <text x="640" y="552">P7</text>
+    <text x="640" y="566">Parent</text>
+    <text x="640" y="578">Dashboard</text>
+  </g>
+
+  <!-- P8: Search Content  cx=220 cy=560 -->
+  <g class="proc">
+    <circle cx="220" cy="560" r="46"/>
+    <text x="220" y="552">P8</text>
+    <text x="220" y="566">Search</text>
+    <text x="220" y="578">Content</text>
+  </g>
+
+  <!-- ════════════════════════════════════════
+       DATA STORES  (open rect)
+  ════════════════════════════════════════ -->
+
+  <!-- DS1: User Store  x=350 y=220 w=160 h=36 -->
+  <g class="store" transform="translate(350,220)">
+    <rect x="0" y="0" width="160" height="36"/>
+    <line x1="0" y1="0" x2="160" y2="0"/>
+    <line x1="0" y1="36" x2="160" y2="36"/>
+    <text x="80" y="18">DS1: User</text>
+  </g>
+
+  <!-- DS2: Progress Store  x=60 y=460 w=160 h=36 -->
+  <g class="store" transform="translate(60,460)">
+    <rect x="0" y="0" width="160" height="36"/>
+    <line x1="0" y1="0" x2="160" y2="0"/>
+    <line x1="0" y1="36" x2="160" y2="36"/>
+    <text x="80" y="18">DS2: Progress</text>
+  </g>
+
+  <!-- DS3: Trophy Store  x=350 y=460 w=160 h=36 -->
+  <g class="store" transform="translate(350,460)">
+    <rect x="0" y="0" width="160" height="36"/>
+    <line x1="0" y1="0" x2="160" y2="0"/>
+    <line x1="0" y1="36" x2="160" y2="36"/>
+    <text x="80" y="18">DS3: Trophy</text>
+  </g>
+
+  <!-- DS4: Content Store  x=60 y=660 w=160 h=36 -->
+  <g class="store" transform="translate(60,660)">
+    <rect x="0" y="0" width="160" height="36"/>
+    <line x1="0" y1="0" x2="160" y2="0"/>
+    <line x1="0" y1="36" x2="160" y2="36"/>
+    <text x="80" y="18">DS4: Content</text>
+  </g>
+
+  <!-- DS5: YouTube Cache  x=640 y=460 w=160 h=36 -->
+  <g class="store" transform="translate(620,460)">
+    <rect x="0" y="0" width="180" height="36"/>
+    <line x1="0" y1="0" x2="180" y2="0"/>
+    <line x1="0" y1="36" x2="180" y2="36"/>
+    <text x="90" y="18">DS5: YouTube Cache</text>
+  </g>
+
+  <!-- ════════════════════════════════════════
+       ARROWS
+  ════════════════════════════════════════ -->
+
+  <!-- Child User → P1 (login request) -->
+  <path class="arrow" d="M 140,83 L 178,107"/>
+  <text class="arr-label" x="142" y="90">Login Request</text>
+
+  <!-- P1 → DS1 (store user) -->
+  <path class="arrow" d="M 248,148 Q 290,190 350,232"/>
+  <text class="arr-label" x="268" y="178">Store User</text>
+
+  <!-- P1 → P2 (auth token) -->
+  <path class="arrow" d="M 266,120 L 384,87"/>
+  <text class="arr-label" x="300" y="108">Auth Token</text>
+
+  <!-- Child User → P2 (navigate) -->
+  <path class="arrow" d="M 140,75 L 384,78"/>
+  <text class="arr-label" x="210" y="68">Navigate</text>
+
+  <!-- P2 → P3 (select activity) -->
+  <path class="arrow" d="M 476,93 L 596,107"/>
+  <text class="arr-label" x="510" y="90">Select Activity</text>
+
+  <!-- P3 → P4 (activity result) -->
+  <path class="arrow" d="M 620,158 Q 500,240 262,318"/>
+  <text class="arr-label" x="460" y="218">Activity Result</text>
+
+  <!-- P3 → P5 (check trophy) -->
+  <path class="arrow" d="M 614,152 Q 540,240 472,318"/>
+  <text class="arr-label" x="548" y="218">Check Trophy</text>
+
+  <!-- P4 → DS2 (write progress) -->
+  <path class="arrow" d="M 220,386 L 180,460"/>
+  <text class="arr-label" x="182" y="420">Write Progress</text>
+
+  <!-- DS2 → P4 (read history) -->
+  <path class="arrow" d="M 200,460 L 236,386"/>
+  <text class="arr-label" x="218" y="430">Read History</text>
+
+  <!-- P5 → DS3 (write trophy) -->
+  <path class="arrow" d="M 430,386 L 430,460"/>
+  <text class="arr-label" x="434" y="426">Write Trophy</text>
+
+  <!-- DS3 → P5 (check duplicate) -->
+  <path class="arrow" d="M 450,460 L 450,386"/>
+  <text class="arr-label" x="454" y="430">Check Dup.</text>
+
+  <!-- Clerk Auth → P1 (verify token) -->
+  <path class="arrow" d="M 140,400 L 178,350"/>
+  <text class="arr-label" x="130" y="368">Verify Token</text>
+
+  <!-- P1 → Clerk Auth (auth request) -->
+  <path class="arrow" d="M 182,356 L 144,406"/>
+  <text class="arr-label" x="148" y="388">Auth Request</text>
+
+  <!-- YouTube API → P6 (video data) -->
+  <path class="arrow" d="M 720,400 L 682,360"/>
+  <text class="arr-label" x="690" y="374">Video Data</text>
+
+  <!-- P6 → YouTube API (fetch request) -->
+  <path class="arrow" d="M 678,354 L 716,394"/>
+  <text class="arr-label" x="720" y="360">Fetch Request</text>
+
+  <!-- P6 → DS5 (cache videos) -->
+  <path class="arrow" d="M 640,386 L 700,460"/>
+  <text class="arr-label" x="648" y="430">Cache Videos</text>
+
+  <!-- DS5 → P7 (video list) -->
+  <path class="arrow" d="M 710,496 L 670,514"/>
+  <text class="arr-label" x="672" y="502">Video List</text>
+
+  <!-- DS2 → P7 (progress data) -->
+  <path class="arrow" d="M 220,496 Q 380,540 596,556"/>
+  <text class="arr-label" x="360" y="516">Progress Data</text>
+
+  <!-- DS3 → P7 (trophy data) -->
+  <path class="arrow" d="M 510,478 Q 570,510 596,548"/>
+  <text class="arr-label" x="530" y="506">Trophy Data</text>
+
+  <!-- P7 → Parent User (dashboard view) -->
+  <path class="arrow" d="M 684,548 L 775,106"/>
+  <text class="arr-label" x="740" y="320">Dashboard View</text>
+
+  <!-- Parent User → P7 (view request) -->
+  <path class="arrow" d="M 770,106 L 678,542"/>
+  <text class="arr-label" x="700" y="300">View Request</text>
+
+  <!-- P8 → DS4 (query content) -->
+  <path class="arrow" d="M 200,596 L 160,660"/>
+  <text class="arr-label" x="152" y="626">Query Content</text>
+
+  <!-- DS4 → P8 (content results) -->
+  <path class="arrow" d="M 170,660 L 210,600"/>
+  <text class="arr-label" x="196" y="644">Results</text>
+
+  <!-- P2 → P8 (search input) -->
+  <path class="arrow" d="M 400,116 Q 300,340 258,538"/>
+  <text class="arr-label" x="296" y="320">Search Input</text>
+
+  <!-- P8 → P2 (search results) -->
+  <path class="arrow" d="M 252,534 Q 310,330 406,118"/>
+  <text class="arr-label" x="326" y="340">Search Results</text>
+
+  <!-- DS1 → P2 (user profile) -->
+  <path class="arrow" d="M 430,220 L 430,126"/>
+  <text class="arr-label" x="434" y="178">User Profile</text>
+
+</svg>
+
+<p class="caption">Figure: Data Flow Diagram (Level 1) — Funbrain</p>
+
+</body>
+</html>

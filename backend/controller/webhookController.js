@@ -1,12 +1,15 @@
 import { Webhook } from 'svix';
 import User from '../models/User.js';
+import catchAsync from '../utils/catchAsync.js';
+import AppError from '../utils/AppError.js';
+import logger from '../utils/logger.js';
 
-export const clerkWebhook = async (req, res) => {
+export const clerkWebhook = catchAsync(async (req, res, next) => {
   const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET;
 
   if (!WEBHOOK_SECRET) {
-    console.error('Please add CLERK_WEBHOOK_SECRET from Clerk Dashboard to .env');
-    return res.status(500).json({ success: false, message: 'Server configured incorrectly: missing webhook secret' });
+    logger.error('CRITICAL: CLERK_WEBHOOK_SECRET is missing from .env');
+    return next(new AppError('Server configuration error', 500));
   }
 
   const svix_id = req.headers["svix-id"];
@@ -14,7 +17,7 @@ export const clerkWebhook = async (req, res) => {
   const svix_signature = req.headers["svix-signature"];
 
   if (!svix_id || !svix_timestamp || !svix_signature) {
-    return res.status(400).json({ success: false, message: 'Error occured -- no svix headers' });
+    return next(new AppError('Missing svix headers', 400));
   }
 
   // The request body must be parsed as a raw string (Buffer)
@@ -30,14 +33,14 @@ export const clerkWebhook = async (req, res) => {
       "svix-signature": svix_signature,
     });
   } catch (err) {
-    console.error('Error verifying webhook:', err.message);
-    return res.status(400).json({ success: false, message: 'Error verifying webhook signature' });
+    logger.warn(`Webhook verification failed: ${err.message}`);
+    return next(new AppError('Webhook signature verification failed', 400));
   }
 
   const { id } = evt.data;
   const eventType = evt.type;
   
-  console.log(`Webhook triggered: user ID ${id}, event type: ${eventType}`);
+  logger.info(`Webhook event received: ${eventType} (User ID: ${id})`);
 
   if (eventType === 'user.created' || eventType === 'user.updated') {
      const email = evt.data.email_addresses?.[0]?.email_address;
@@ -45,25 +48,16 @@ export const clerkWebhook = async (req, res) => {
      const lastName = evt.data.last_name || '';
      const name = firstName + (lastName ? ' ' + lastName : '');
      
-     try {
-       await User.findOneAndUpdate(
-         { clerkId: id },
-         { clerkId: id, email: email, name: name || email },
-         { upsert: true, new: true }
-       );
-       console.log(`✅ Successfully synced user ${id} to MongoDB`);
-     } catch(mongoErr) {
-       console.error('Database syncing error:', mongoErr);
-       return res.status(500).json({ success: false, message: 'Database syncing error' });
-     }
+     await User.findOneAndUpdate(
+       { clerkId: id },
+       { clerkId: id, email: email, name: name || email },
+       { upsert: true, new: true }
+     );
+     logger.info(`✅ Successfully synced user ${id} (Event: ${eventType})`);
   } else if (eventType === 'user.deleted') {
-     try {
-       await User.findOneAndDelete({ clerkId: id });
-       console.log(`🗑️ Successfully deleted user ${id} from MongoDB`);
-     } catch(mongoErr) {
-       console.error('Database deleting error:', mongoErr);
-     }
+     await User.findOneAndDelete({ clerkId: id });
+     logger.info(`🗑️ Successfully deleted user ${id} from database`);
   }
 
-  return res.status(200).json({ success: true, message: 'Webhook received and processed' });
-};
+  res.status(200).json({ success: true, message: 'Webhook processed' });
+});

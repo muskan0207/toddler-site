@@ -1,25 +1,5 @@
 import { body, validationResult } from 'express-validator';
 
-// Input sanitization to prevent NoSQL injection
-export const sanitizeInput = (req, res, next) => {
-  const sanitize = (obj) => {
-    for (let key in obj) {
-      if (typeof obj[key] === 'object' && obj[key] !== null) {
-        if (Array.isArray(obj[key])) {
-          obj[key] = obj[key].map(item => typeof item === 'string' ? item : '');
-        } else {
-          delete obj[key]; // Remove objects to prevent NoSQL injection
-        }
-      }
-    }
-  };
-
-  sanitize(req.body);
-  sanitize(req.query);
-  sanitize(req.params);
-  next();
-};
-
 // Validation rules
 export const validateSignup = [
   body('name')

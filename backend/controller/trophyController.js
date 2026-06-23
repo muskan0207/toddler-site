@@ -1,21 +1,23 @@
 import Trophy from '../models/Trophy.js';
+import catchAsync from '../utils/catchAsync.js';
+import AppError from '../utils/AppError.js';
+import logger from '../utils/logger.js';
 
 // Award a trophy/badge
-export const awardTrophy = async (req, res) => {
+export const awardTrophy = catchAsync(async (req, res, next) => {
+  const { trophyId, name, description, iconUrl } = req.body;
+  const clerkId = req.auth?.userId;
+
+  if (!clerkId) {
+    return next(new AppError('Unauthorized', 401));
+  }
+
+  if (!trophyId || !name) {
+    return next(new AppError('trophyId and name are required', 400));
+  }
+
   try {
-    const { trophyId, name, description, iconUrl } = req.body;
-    const clerkId = req.auth?.userId;
-    
-    if (!clerkId) {
-      return res.status(401).json({ success: false, message: 'Unauthorized' });
-    }
-
-    if (!trophyId || !name) {
-       return res.status(400).json({ success: false, message: 'trophyId and name are required' });
-    }
-
-    // Try to insert cleanly. We handle duplicate via unique index constraint `code 11000`.
-    const newTrophy = new Trophy({
+    const newTrophy = await Trophy.create({
       clerkId,
       trophyId,
       name,
@@ -23,7 +25,7 @@ export const awardTrophy = async (req, res) => {
       iconUrl
     });
 
-    await newTrophy.save();
+    logger.info(`Trophy "${name}" awarded to user ${clerkId}`);
 
     res.status(201).json({
       success: true,
@@ -39,34 +41,22 @@ export const awardTrophy = async (req, res) => {
         alreadyEarned: true
       });
     }
-    console.error('Award trophy error:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Failed to award trophy'
-    });
+    // Pass other errors to global handler
+    next(error);
   }
-};
+});
 
 // Retrieve all trophies for a user
-export const getUserTrophies = async (req, res) => {
-  try {
-    const clerkId = req.auth?.userId;
-    if (!clerkId) {
-      return res.status(401).json({ success: false, message: 'Unauthorized' });
-    }
-
-    const trophies = await Trophy.find({ clerkId }).sort({ createdAt: -1 });
-
-    res.status(200).json({
-      success: true,
-      data: trophies
-    });
-
-  } catch (error) {
-    console.error('Get trophies error:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Failed to retrieve trophies'
-    });
+export const getUserTrophies = catchAsync(async (req, res, next) => {
+  const clerkId = req.auth?.userId;
+  if (!clerkId) {
+    return next(new AppError('Unauthorized', 401));
   }
-};
+
+  const trophies = await Trophy.find({ clerkId }).sort({ createdAt: -1 });
+
+  res.status(200).json({
+    success: true,
+    data: trophies
+  });
+});

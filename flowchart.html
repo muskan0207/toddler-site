@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Funbrain Flowchart</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f0f4ff;
+    padding: 30px 20px 60px;
+    color: #222;
+  }
+  h1 { text-align: center; font-size: 17px; color: #1a1a2e; margin-bottom: 4px; font-weight: 700; }
+  .subtitle { text-align: center; font-size: 10px; color: #888; margin-bottom: 20px; }
+
+  .legend {
+    display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #555; }
+  .l-oval    { width: 26px; height: 13px; background: #27ae60; border-radius: 20px; }
+  .l-rect    { width: 22px; height: 13px; background: #2980b9; border-radius: 2px; }
+  .l-diamond { width: 11px; height: 11px; background: #e67e22; transform: rotate(45deg); }
+  .l-para    { width: 22px; height: 13px; background: #8e44ad; clip-path: polygon(8% 0%,100% 0%,92% 100%,0% 100%); }
+
+  /* ── SHAPES ── */
+  .oval {
+    background: #27ae60; color: #fff; border-radius: 30px;
+    padding: 6px 26px; font-size: 11px; font-weight: 700;
+    text-align: center; display: inline-block;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .oval.end { background: #c0392b; }
+
+  .rect {
+    background: #2980b9; color: #fff; border-radius: 4px;
+    padding: 6px 14px; font-size: 10px; text-align: center;
+    line-height: 1.5; box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+    display: inline-block;
+  }
+  .rect.sm { font-size: 10px; padding: 5px 10px; }
+
+  .diamond-outer { display: flex; justify-content: center; align-items: center; }
+  .diamond {
+    width: 88px; height: 88px; background: #e67e22;
+    transform: rotate(45deg); display: flex; align-items: center;
+    justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+  }
+  .diamond span {
+    transform: rotate(-45deg); font-size: 9px; font-weight: 700;
+    color: #fff; text-align: center; line-height: 1.4; padding: 2px;
+  }
+
+  .para {
+    background: #8e44ad; color: #fff; padding: 6px 20px;
+    font-size: 10px; text-align: center; line-height: 1.5;
+    clip-path: polygon(6% 0%,100% 0%,94% 100%,0% 100%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.12); display: inline-block;
+  }
+
+  /* ── ARROW ── */
+  .arr { display: flex; flex-direction: column; align-items: center; }
+  .arr-line { width: 2px; height: 16px; background: #666; }
+  .arr-head { width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:8px solid #666; }
+  .arr-lbl  { font-size: 9px; color: #555; font-weight: 700; margin-top: 1px; }
+
+  /* ── LAYOUT ── */
+  .flow { display: flex; flex-direction: column; align-items: center; }
+
+  /* two-column branch */
+  .branch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+    width: 100%;
+    max-width: 680px;
+    align-items: start;
+  }
+  .bcol { display: flex; flex-direction: column; align-items: center; }
+  .blbl { font-size: 9px; font-weight: 700; color: #444; margin-bottom: 2px; }
+
+  /* mini branch inside a column */
+  .mini-branch { display: flex; gap: 12px; justify-content: center; }
+  .mini-col    { display: flex; flex-direction: column; align-items: center; }
+
+  /* h-connector */
+  .hconn { height: 2px; background: #666; }
+
+  /* feature grid */
+  .feat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 6px; width: 100%; max-width: 340px;
+  }
+  .feat {
+    background: #16a085; color: #fff; border-radius: 3px;
+    padding: 5px 6px; font-size: 9px; text-align: center;
+    line-height: 1.4; box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  }
+
+  .divider { width: 400px; border: none; border-top: 1px dashed #bbb; margin: 18px 0; }
+  .sec-title { font-size: 10px; font-weight: 700; color: #999; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<h1>🧠 Funbrain — Application Flowchart</h1>
+<p class="subtitle">Frontend + Backend complete flow</p>
+
+<div class="legend">
+  <div class="legend-item"><div class="l-oval"></div> Start/End</div>
+  <div class="legend-item"><div class="l-rect"></div> Process</div>
+  <div class="legend-item"><div class="l-diamond"></div> Decision</div>
+  <div class="legend-item"><div class="l-para"></div> Input/Output</div>
+</div>
+
+<div class="flow">
+
+  <!-- START -->
+  <div class="oval">START</div>
+  <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+
+  <div class="rect">User Visits Funbrain App</div>
+  <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+
+  <div class="diamond-outer">
+    <div class="diamond"><span>Is User<br/>Signed In?<br/>(Clerk)</span></div>
+  </div>
+
+  <!-- MAIN BRANCH -->
+  <div class="hconn" style="width:300px;"></div>
+  <div class="branch">
+
+    <!-- LEFT: NO -->
+    <div class="bcol">
+      <div class="blbl">NO ❌</div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+      <div class="rect sm">Redirect to /login</div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+
+      <div class="diamond-outer">
+        <div class="diamond"><span>New<br/>User?</span></div>
+      </div>
+
+      <div class="hconn" style="width:160px;"></div>
+      <div class="mini-branch">
+        <div class="mini-col">
+          <div class="blbl">YES</div>
+          <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+          <div class="rect sm">/signup</div>
+        </div>
+        <div class="mini-col">
+          <div class="blbl">Forgot?</div>
+          <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+          <div class="rect sm">/forgot-password</div>
+        </div>
+      </div>
+
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+      <div class="para">Enter Credentials</div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+
+      <div class="diamond-outer">
+        <div class="diamond"><span>Auth<br/>Valid?</span></div>
+      </div>
+
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div><div class="arr-lbl">YES ✅</div></div>
+      <div class="rect sm">Clerk Webhook Fires<br/>syncUser → MongoDB</div>
+    </div>
+
+    <!-- RIGHT: YES -->
+    <div class="bcol">
+      <div class="blbl">YES ✅</div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+      <div class="rect sm">Load Home Page (/)<br/>Navbar + Menu + GameHub</div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+
+      <div class="diamond-outer">
+        <div class="diamond"><span>Select<br/>Feature</span></div>
+      </div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+
+      <div class="feat-grid">
+        <div class="feat">📺 YouTube<br/>/youTube</div>
+        <div class="feat">📊 Charts<br/>/chart</div>
+        <div class="feat">🎵 Music<br/>/music</div>
+        <div class="feat">❓ Quiz<br/>/quiz</div>
+        <div class="feat">🎨 Drawing<br/>/drawing</div>
+        <div class="feat">🧩 Memory<br/>/memory</div>
+        <div class="feat">🎈 Math<br/>/math</div>
+        <div class="feat">🏆 Trophies<br/>/trophies</div>
+        <div class="feat">🔒 Parent<br/>/parentcontrol</div>
+      </div>
+
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+      <div class="rect sm">Activity Completed<br/><span style="font-size:9px;opacity:.85;">Quiz / Song / Game</span></div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+
+      <div class="diamond-outer">
+        <div class="diamond"><span>Trophy<br/>Earned?</span></div>
+      </div>
+
+      <div class="hconn" style="width:160px;"></div>
+      <div class="mini-branch">
+        <div class="mini-col">
+          <div class="blbl">YES 🏆</div>
+          <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+          <div class="rect sm">Save Trophy<br/>to MongoDB</div>
+        </div>
+        <div class="mini-col">
+          <div class="blbl">NO</div>
+          <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+          <div class="rect sm">Update Progress<br/>in MongoDB</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end branch -->
+
+  <hr class="divider"/>
+  <div class="sec-title">⚙️ Backend API Flow</div>
+
+  <div class="rect">API Request from Frontend</div>
+  <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+
+  <div class="rect" style="max-width:300px;">Middleware Stack<br/><span style="font-size:9px;opacity:.85;">Helmet → Rate Limiter → CORS → Body Parser → Clerk Auth → syncUser</span></div>
+  <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+
+  <div class="diamond-outer">
+    <div class="diamond"><span>Token<br/>Valid?</span></div>
+  </div>
+
+  <div class="hconn" style="width:260px;"></div>
+  <div class="branch" style="max-width:500px;">
+    <div class="bcol">
+      <div class="blbl">NO ❌</div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+      <div class="rect sm">Return 401/403<br/>Unauthorized</div>
+    </div>
+    <div class="bcol">
+      <div class="blbl">YES ✅</div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+      <div class="rect sm">Route to API Handler<br/><span style="font-size:9px;opacity:.85;">/progress · /trophies · /user · /search · /webhooks</span></div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+      <div class="para">Read / Write MongoDB<br/><span style="font-size:9px;opacity:.85;">User · Progress · Trophy · Content</span></div>
+      <div class="arr"><div class="arr-line"></div><div class="arr-head"></div></div>
+      <div class="rect sm">Return JSON Response</div>
+    </div>
+  </div>
+
+  <div class="arr" style="margin-top:12px;"><div class="arr-line"></div><div class="arr-head"></div></div>
+  <div class="oval end">END</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Funbrain Use Case Diagram</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', serif;
+    background: #fff;
+    padding: 30px 20px 60px;
+  }
+  h2 {
+    font-size: 15px; font-weight: 900; color: #111;
+    margin-bottom: 4px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .sys-title {
+    text-align: center; font-size: 12px; color: #555;
+    margin-bottom: 8px; font-style: italic;
+  }
+  svg { display: block; margin: 0 auto; }
+
+  /* ovals */
+  .uc-user  { fill: #eeeaf8; stroke: #7060b8; stroke-width: 1.6; }
+  .uc-admin { fill: #e6f7f2; stroke: #3aaa80; stroke-width: 1.6; }
+
+  /* text */
+  .t { font-family: 'Times New Roman', serif; font-size: 11px; fill: #111; text-anchor: middle; dominant-baseline: middle; }
+
+  /* lines */
+  .lu { stroke: #7060b8; stroke-width: 1.3; fill: none; }
+  .la { stroke: #3aaa80; stroke-width: 1.3; fill: none; }
+  .ld { stroke: #888;    stroke-width: 1.2; fill: none; stroke-dasharray: 5,3; marker-end: url(#darr); }
+
+  /* labels */
+  .lbl { font-family: 'Times New Roman', serif; font-size: 10px; fill: #555; text-anchor: middle; font-style: italic; }
+
+  /* boundary */
+  .bnd { fill: none; stroke: #bbb; stroke-width: 1.5; stroke-dasharray: 6,4; }
+
+  /* actor label */
+  .albl { font-family: 'Times New Roman', serif; font-size: 12px; fill: #111; text-anchor: middle; font-weight: 700; }
+
+  .caption { text-align: center; margin-top: 14px; font-size: 12px; font-weight: 700; font-family: 'Times New Roman', serif; }
+</style>
+</head>
+<body>
+
+<h2>Use Case Diagram</h2>
+
+<svg width="900" height="980" viewBox="0 0 900 980">
+<defs>
+  <marker id="darr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L7,3 z" fill="#888"/>
+  </marker>
+</defs>
+
+<!-- ══════════════════════════════════
+     SYSTEM BOUNDARY
+══════════════════════════════════ -->
+<rect class="bnd" x="148" y="28" width="610" height="920" rx="8"/>
+<text font-family="'Times New Roman',serif" font-size="12" fill="#aaa" x="453" y="20" text-anchor="middle">Funbrain Platform</text>
+
+<!-- ══════════════════════════════════
+     ACTOR: User  (left, middle)
+══════════════════════════════════ -->
+<!-- head -->
+<circle cx="72" cy="370" r="18" fill="none" stroke="#7060b8" stroke-width="2"/>
+<!-- body -->
+<line x1="72" y1="388" x2="72" y2="448" stroke="#7060b8" stroke-width="2"/>
+<!-- arms -->
+<line x1="40" y1="410" x2="104" y2="410" stroke="#7060b8" stroke-width="2"/>
+<!-- legs -->
+<line x1="72" y1="448" x2="44" y2="488" stroke="#7060b8" stroke-width="2"/>
+<line x1="72" y1="448" x2="100" y2="488" stroke="#7060b8" stroke-width="2"/>
+<text class="albl" x="72" y="506" fill="#7060b8">User</text>
+
+<!-- ══════════════════════════════════
+     ACTOR: Parent  (left, bottom)
+══════════════════════════════════ -->
+<circle cx="72" cy="760" r="18" fill="none" stroke="#7060b8" stroke-width="2"/>
+<line x1="72" y1="778" x2="72" y2="838" stroke="#7060b8" stroke-width="2"/>
+<line x1="40" y1="800" x2="104" y2="800" stroke="#7060b8" stroke-width="2"/>
+<line x1="72" y1="838" x2="44" y2="878" stroke="#7060b8" stroke-width="2"/>
+<line x1="72" y1="838" x2="100" y2="878" stroke="#7060b8" stroke-width="2"/>
+<text class="albl" x="72" y="896" fill="#7060b8">Parent</text>
+
+<!-- ══════════════════════════════════
+     ACTOR: Admin  (right)
+══════════════════════════════════ -->
+<circle cx="828" cy="500" r="18" fill="none" stroke="#3aaa80" stroke-width="2"/>
+<line x1="828" y1="518" x2="828" y2="578" stroke="#3aaa80" stroke-width="2"/>
+<line x1="796" y1="540" x2="860" y2="540" stroke="#3aaa80" stroke-width="2"/>
+<line x1="828" y1="578" x2="800" y2="618" stroke="#3aaa80" stroke-width="2"/>
+<line x1="828" y1="578" x2="856" y2="618" stroke="#3aaa80" stroke-width="2"/>
+<text class="albl" x="828" y="636" fill="#3aaa80">Admin</text>
+
+<!-- ══════════════════════════════════
+     USER USE CASES  (left column)
+     Only what actually exists in code
+══════════════════════════════════ -->
+
+<!-- UC1: Register account -->
+<ellipse class="uc-user" cx="310" cy="68"  rx="118" ry="24"/>
+<text class="t" x="310" y="68">Register account</text>
+
+<!-- UC2: Login -->
+<ellipse class="uc-user" cx="310" cy="130" rx="118" ry="24"/>
+<text class="t" x="310" y="130">Login</text>
+
+<!-- UC3: Forgot password -->
+<ellipse class="uc-user" cx="310" cy="192" rx="118" ry="24"/>
+<text class="t" x="310" y="192">Forgot password</text>
+
+<!-- UC4: Sign in with Google (SSO) -->
+<ellipse class="uc-user" cx="310" cy="254" rx="118" ry="24"/>
+<text class="t" x="310" y="254">Sign in with Google</text>
+
+<!-- UC5: Browse home / menu -->
+<ellipse class="uc-user" cx="310" cy="316" rx="118" ry="24"/>
+<text class="t" x="310" y="316">Browse home menu</text>
+
+<!-- UC6: Watch YouTube videos -->
+<ellipse class="uc-user" cx="310" cy="378" rx="118" ry="24"/>
+<text class="t" x="310" y="378">Watch YouTube videos</text>
+
+<!-- UC7: View charts -->
+<ellipse class="uc-user" cx="310" cy="440" rx="118" ry="24"/>
+<text class="t" x="310" y="440">View charts</text>
+
+<!-- UC8: Listen to music -->
+<ellipse class="uc-user" cx="310" cy="502" rx="118" ry="24"/>
+<text class="t" x="310" y="502">Listen to music</text>
+
+<!-- UC9: Play quiz -->
+<ellipse class="uc-user" cx="310" cy="564" rx="118" ry="24"/>
+<text class="t" x="310" y="564">Play quiz</text>
+
+<!-- UC10: Draw and color -->
+<ellipse class="uc-user" cx="310" cy="626" rx="118" ry="24"/>
+<text class="t" x="310" y="626">Draw and color</text>
+
+<!-- UC11: Play memory match -->
+<ellipse class="uc-user" cx="310" cy="688" rx="118" ry="24"/>
+<text class="t" x="310" y="688">Play memory match</text>
+
+<!-- UC12: Play math balloons -->
+<ellipse class="uc-user" cx="310" cy="750" rx="118" ry="24"/>
+<text class="t" x="310" y="750">Play math balloons</text>
+
+<!-- UC13: View trophies -->
+<ellipse class="uc-user" cx="310" cy="812" rx="118" ry="24"/>
+<text class="t" x="310" y="812">View trophies</text>
+
+<!-- UC14: Save progress (include) -->
+<ellipse class="uc-user" cx="310" cy="874" rx="118" ry="24"/>
+<text class="t" x="310" y="874">Save progress</text>
+
+<!-- ══════════════════════════════════
+     ADMIN USE CASES  (right column)
+══════════════════════════════════ -->
+
+<!-- UC15: Admin login (Clerk) -->
+<ellipse class="uc-admin" cx="620" cy="130" rx="118" ry="24"/>
+<text class="t" x="620" y="130">Admin login</text>
+
+<!-- UC16: Manage users -->
+<ellipse class="uc-admin" cx="620" cy="254" rx="118" ry="24"/>
+<text class="t" x="620" y="254">Manage users</text>
+
+<!-- UC17: View progress stats -->
+<ellipse class="uc-admin" cx="620" cy="378" rx="118" ry="24"/>
+<text class="t" x="620" y="378">View progress stats</text>
+
+<!-- UC18: View trophies earned -->
+<ellipse class="uc-admin" cx="620" cy="502" rx="118" ry="24"/>
+<text class="t" x="620" y="502">View trophies earned</text>
+
+<!-- UC19: Search content -->
+<ellipse class="uc-admin" cx="620" cy="626" rx="118" ry="24"/>
+<text class="t" x="620" y="626">Search content</text>
+
+<!-- UC20: Delete user account -->
+<ellipse class="uc-admin" cx="620" cy="750" rx="118" ry="24"/>
+<text class="t" x="620" y="750">Delete user account</text>
+
+<!-- ══════════════════════════════════
+     PARENT USE CASES (shared with user col)
+══════════════════════════════════ -->
+
+<!-- UC21: View parent profile -->
+<ellipse class="uc-user" cx="310" cy="936" rx="118" ry="24"/>
+<text class="t" x="310" y="936">View parent profile</text>
+
+<!-- ══════════════════════════════════
+     CONNECTOR LINES — USER → USE CASES
+══════════════════════════════════ -->
+<line class="lu" x1="90" y1="356" x2="192" y2="68"/>
+<line class="lu" x1="90" y1="360" x2="192" y2="130"/>
+<line class="lu" x1="90" y1="364" x2="192" y2="192"/>
+<line class="lu" x1="90" y1="368" x2="192" y2="254"/>
+<line class="lu" x1="90" y1="372" x2="192" y2="316"/>
+<line class="lu" x1="90" y1="376" x2="192" y2="378"/>
+<line class="lu" x1="90" y1="380" x2="192" y2="440"/>
+<line class="lu" x1="90" y1="384" x2="192" y2="502"/>
+<line class="lu" x1="90" y1="388" x2="192" y2="564"/>
+<line class="lu" x1="90" y1="392" x2="192" y2="626"/>
+<line class="lu" x1="90" y1="396" x2="192" y2="688"/>
+<line class="lu" x1="90" y1="400" x2="192" y2="750"/>
+<line class="lu" x1="90" y1="404" x2="192" y2="812"/>
+
+<!-- ══════════════════════════════════
+     CONNECTOR LINES — ADMIN → USE CASES
+══════════════════════════════════ -->
+<line class="la" x1="810" y1="490" x2="738" y2="130"/>
+<line class="la" x1="812" y1="494" x2="738" y2="254"/>
+<line class="la" x1="814" y1="498" x2="738" y2="378"/>
+<line class="la" x1="816" y1="502" x2="738" y2="502"/>
+<line class="la" x1="818" y1="506" x2="738" y2="626"/>
+<line class="la" x1="820" y1="510" x2="738" y2="750"/>
+
+<!-- ══════════════════════════════════
+     PARENT → USE CASES
+══════════════════════════════════ -->
+<line class="lu" x1="90" y1="760" x2="192" y2="812"/>
+<line class="lu" x1="90" y1="764" x2="192" y2="874"/>
+<line class="lu" x1="90" y1="768" x2="192" y2="936"/>
+
+<!-- ══════════════════════════════════
+     «extend» — Login → Forgot password
+══════════════════════════════════ -->
+<line class="ld" x1="310" y1="154" x2="310" y2="168"/>
+<text class="lbl" x="258" y="163">«extend»</text>
+
+<!-- ══════════════════════════════════
+     «extend» — Login → Sign in with Google
+══════════════════════════════════ -->
+<line class="ld" x1="310" y1="154" x2="310" y2="230"/>
+<text class="lbl" x="258" y="196">«extend»</text>
+
+<!-- ══════════════════════════════════
+     «include» — Play quiz → Save progress
+══════════════════════════════════ -->
+<line class="ld" x1="310" y1="588" x2="310" y2="850"/>
+<text class="lbl" x="362" y="720">«include»</text>
+
+<!-- ══════════════════════════════════
+     «include» — Play memory match → Save progress
+══════════════════════════════════ -->
+<line class="ld" x1="330" y1="712" x2="330" y2="850"/>
+
+<!-- ══════════════════════════════════
+     «include» — Play math balloons → Save progress
+══════════════════════════════════ -->
+<line class="ld" x1="350" y1="774" x2="350" y2="850"/>
+
+<!-- ══════════════════════════════════
+     «include» — Play quiz → View trophies (award)
+══════════════════════════════════ -->
+<line class="ld" x1="370" y1="564" x2="370" y2="788"/>
+<text class="lbl" x="420" y="676">«include»</text>
+
+</svg>
+
+<p class="caption">Figure: Use Case Diagram — Funbrain Application</p>
+
+</body>
+</html>

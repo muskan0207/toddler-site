@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Funbrain ER Diagram</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #fff;
+    padding: 36px 30px 60px;
+  }
+  h1 {
+    font-size: 15px; font-weight: 900; color: #111;
+    margin-bottom: 34px; letter-spacing: 1px;
+    text-transform: uppercase; font-family: 'Times New Roman', serif;
+  }
+
+  /* ── CANVAS ── */
+  .wrap {
+    position: relative;
+    width: 980px;
+    height: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── ENTITY ── */
+  .entity {
+    position: absolute;
+    border: 1.5px solid #9b8fd4;
+    border-radius: 3px;
+    background: #fff;
+    min-width: 200px;
+  }
+  .ent-title {
+    background: #dcd6f7;
+    border-bottom: 1.5px solid #9b8fd4;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 8px;
+    color: #111;
+    letter-spacing: 0.4px;
+  }
+  table.et {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  table.et td {
+    padding: 3px 7px;
+    border-bottom: 1px solid #e8e2f8;
+    color: #222;
+    white-space: nowrap;
+  }
+  table.et tr:last-child td { border-bottom: none; }
+  /* col1: type */
+  table.et td:nth-child(1) { color: #7060b8; width: 42px; font-size: 10px; }
+  /* col2: field name */
+  table.et td:nth-child(2) { font-weight: 600; min-width: 100px; }
+  /* col3: PK/FK/UK */
+  table.et td:nth-child(3) { color: #c0392b; font-weight: 700; width: 32px; font-size: 10px; }
+  /* col4: notes */
+  table.et td:nth-child(4) { color: #888; font-size: 9.5px; }
+
+  /* SVG overlay */
+  svg.lines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .rel-line  { stroke: #555; stroke-width: 1.4; fill: none; }
+  .rel-label { font-family: 'Segoe UI', sans-serif; font-size: 10px; fill: #444; font-style: italic; }
+
+  .caption {
+    text-align: center; margin-top: 18px;
+    font-size: 12px; font-weight: 700;
+    font-family: 'Times New Roman', serif; color: #111;
+  }
+</style>
+</head>
+<body>
+
+<h1>ER Diagram</h1>
+
+<div class="wrap" id="wrap">
+<svg class="lines" id="svg"></svg>
+
+<!-- ══════════════════════════════════
+     USER  — top-left
+══════════════════════════════════ -->
+<div class="entity" id="eUser" style="left:20px; top:60px; min-width:220px;">
+  <div class="ent-title">USER</div>
+  <table class="et">
+    <tr><td>string</td><td>_id</td><td>PK</td><td></td></tr>
+    <tr><td>string</td><td>clerkId</td><td>UK</td><td>Clerk Auth ID</td></tr>
+    <tr><td>string</td><td>name</td><td></td><td>required, trim</td></tr>
+    <tr><td>string</td><td>email</td><td>UK</td><td>lowercase, trim</td></tr>
+    <tr><td>date</td><td>createdAt</td><td></td><td>auto</td></tr>
+    <tr><td>date</td><td>updatedAt</td><td></td><td>auto</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════
+     CONTENT  — top-right
+══════════════════════════════════ -->
+<div class="entity" id="eContent" style="left:620px; top:20px; min-width:240px;">
+  <div class="ent-title">CONTENT</div>
+  <table class="et">
+    <tr><td>string</td><td>_id</td><td>PK</td><td></td></tr>
+    <tr><td>string</td><td>title</td><td></td><td>required, indexed</td></tr>
+    <tr><td>string</td><td>description</td><td></td><td>required</td></tr>
+    <tr><td>string</td><td>category</td><td></td><td>games/videos/articles/quizzes/activities</td></tr>
+    <tr><td>string</td><td>difficulty</td><td></td><td>easy/medium/hard</td></tr>
+    <tr><td>string</td><td>ageGroup</td><td></td><td>3-5/6-8/9-12/13+</td></tr>
+    <tr><td>array</td><td>tags</td><td></td><td>[String], text-indexed</td></tr>
+    <tr><td>string</td><td>imageUrl</td><td></td><td></td></tr>
+    <tr><td>string</td><td>contentUrl</td><td></td><td></td></tr>
+    <tr><td>bool</td><td>isActive</td><td></td><td>default: true</td></tr>
+    <tr><td>date</td><td>createdAt</td><td></td><td>auto</td></tr>
+    <tr><td>date</td><td>updatedAt</td><td></td><td>auto</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════
+     PROGRESS  — bottom-left
+══════════════════════════════════ -->
+<div class="entity" id="eProgress" style="left:20px; top:500px; min-width:230px;">
+  <div class="ent-title">PROGRESS</div>
+  <table class="et">
+    <tr><td>string</td><td>_id</td><td>PK</td><td></td></tr>
+    <tr><td>string</td><td>clerkId</td><td>FK</td><td>→ User.clerkId</td></tr>
+    <tr><td>string</td><td>activityType</td><td></td><td>quiz/memory_match/math_balloons/other</td></tr>
+    <tr><td>number</td><td>score</td><td></td><td>required, default 0</td></tr>
+    <tr><td>number</td><td>accuracy</td><td></td><td>0–100 %</td></tr>
+    <tr><td>number</td><td>timeSpent</td><td></td><td>seconds, default 0</td></tr>
+    <tr><td>mixed</td><td>metadata</td><td></td><td>flexible game data</td></tr>
+    <tr><td>date</td><td>createdAt</td><td></td><td>auto</td></tr>
+    <tr><td>date</td><td>updatedAt</td><td></td><td>auto</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════
+     TROPHY  — bottom-right
+══════════════════════════════════ -->
+<div class="entity" id="eTrophy" style="left:620px; top:500px; min-width:230px;">
+  <div class="ent-title">TROPHY</div>
+  <table class="et">
+    <tr><td>string</td><td>_id</td><td>PK</td><td></td></tr>
+    <tr><td>string</td><td>clerkId</td><td>FK</td><td>→ User.clerkId</td></tr>
+    <tr><td>string</td><td>trophyId</td><td>UK</td><td>math_genius, memory_master…</td></tr>
+    <tr><td>string</td><td>name</td><td></td><td>required</td></tr>
+    <tr><td>string</td><td>description</td><td></td><td></td></tr>
+    <tr><td>string</td><td>iconUrl</td><td></td><td>emoji or image URL</td></tr>
+    <tr><td>date</td><td>createdAt</td><td></td><td>earnedAt timestamp</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════
+     SESSION  — center
+══════════════════════════════════ -->
+<div class="entity" id="eSession" style="left:340px; top:310px; min-width:210px;">
+  <div class="ent-title">SESSION (Clerk)</div>
+  <table class="et">
+    <tr><td>string</td><td>sessionId</td><td>PK</td><td>Clerk session ID</td></tr>
+    <tr><td>string</td><td>clerkId</td><td>FK</td><td>→ User.clerkId</td></tr>
+    <tr><td>string</td><td>status</td><td></td><td>active/expired/revoked</td></tr>
+    <tr><td>date</td><td>createdAt</td><td></td><td></td></tr>
+    <tr><td>date</td><td>expireAt</td><td></td><td></td></tr>
+  </table>
+</div>
+
+</div><!-- end wrap -->
+
+<p class="caption">Figure: ER Diagram — Funbrain Application</p>
+
+<script>
+window.addEventListener('load', () => {
+  const svg = document.getElementById('svg');
+  const wr  = document.getElementById('wrap').getBoundingClientRect();
+  const ns  = 'http://www.w3.org/2000/svg';
+
+  /* ── helpers ── */
+  function box(id) {
+    const b = document.getElementById(id).getBoundingClientRect();
+    return {
+      t:  { x: b.left - wr.left + b.width/2,  y: b.top - wr.top },
+      b:  { x: b.left - wr.left + b.width/2,  y: b.bottom - wr.top },
+      l:  { x: b.left - wr.left,               y: b.top - wr.top + b.height/2 },
+      r:  { x: b.right - wr.left,              y: b.top - wr.top + b.height/2 },
+      tl: { x: b.left - wr.left,               y: b.top - wr.top },
+      tr: { x: b.right - wr.left,              y: b.top - wr.top },
+      bl: { x: b.left - wr.left,               y: b.bottom - wr.top },
+      br: { x: b.right - wr.left,              y: b.bottom - wr.top },
+      cx: b.left - wr.left + b.width/2,
+      cy: b.top  - wr.top  + b.height/2,
+    };
+  }
+
+  function el(tag, attrs) {
+    const e = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k,v]) => e.setAttribute(k,v));
+    svg.appendChild(e); return e;
+  }
+
+  function line(x1,y1,x2,y2,dash=false) {
+    el('line',{ x1,y1,x2,y2, stroke:'#555', 'stroke-width':'1.4',
+      ...(dash?{'stroke-dasharray':'4,3'}:{}) });
+  }
+
+  function pathD(d) {
+    el('path',{ d, class:'rel-line' });
+  }
+
+  function lbl(x,y,txt) {
+    const t = el('text',{ x, y, class:'rel-label' });
+    t.textContent = txt;
+  }
+
+  /* crow's foot — MANY end */
+  function many(x,y,dir) {
+    const s=10, w=7;
+    if(dir==='up'){
+      line(x,y,x,y+s);
+      line(x-w,y+s,x,y); line(x+w,y+s,x,y);
+      line(x-w,y+s,x+w,y+s);
+    } else if(dir==='down'){
+      line(x,y,x,y-s);
+      line(x-w,y-s,x,y); line(x+w,y-s,x,y);
+      line(x-w,y-s,x+w,y-s);
+    } else if(dir==='left'){
+      line(x,y,x+s,y);
+      line(x+s,y-w,x,y); line(x+s,y+w,x,y);
+      line(x+s,y-w,x+s,y+w);
+    } else if(dir==='right'){
+      line(x,y,x-s,y);
+      line(x-s,y-w,x,y); line(x-s,y+w,x,y);
+      line(x-s,y-w,x-s,y+w);
+    }
+  }
+
+  /* crow's foot — ONE end (double bar) */
+  function one(x,y,dir) {
+    const s=10, w=6;
+    if(dir==='up'){
+      line(x-w,y+4,x+w,y+4);
+      line(x-w,y+s,x+w,y+s);
+      line(x,y+s,x,y);
+    } else if(dir==='down'){
+      line(x-w,y-4,x+w,y-4);
+      line(x-w,y-s,x+w,y-s);
+      line(x,y-s,x,y);
+    } else if(dir==='left'){
+      line(x+4,y-w,x+4,y+w);
+      line(x+s,y-w,x+s,y+w);
+      line(x+s,y,x,y);
+    } else if(dir==='right'){
+      line(x-4,y-w,x-4,y+w);
+      line(x-s,y-w,x-s,y+w);
+      line(x-s,y,x,y);
+    }
+  }
+
+  /* zero-or-many (circle + crow) */
+  function zeroMany(x,y,dir) {
+    const s=10, w=7, r=4;
+    if(dir==='up'){
+      el('circle',{cx:x,cy:y+s+r+2,r,stroke:'#555','stroke-width':'1.4',fill:'#fff'});
+      line(x,y,x,y+s);
+      line(x-w,y+s,x,y); line(x+w,y+s,x,y);
+      line(x-w,y+s,x+w,y+s);
+    } else if(dir==='down'){
+      el('circle',{cx:x,cy:y-s-r-2,r,stroke:'#555','stroke-width':'1.4',fill:'#fff'});
+      line(x,y,x,y-s);
+      line(x-w,y-s,x,y); line(x+w,y-s,x,y);
+      line(x-w,y-s,x+w,y-s);
+    } else if(dir==='left'){
+      el('circle',{cx:x+s+r+2,cy:y,r,stroke:'#555','stroke-width':'1.4',fill:'#fff'});
+      line(x,y,x+s,y);
+      line(x+s,y-w,x,y); line(x+s,y+w,x,y);
+      line(x+s,y-w,x+s,y+w);
+    } else if(dir==='right'){
+      el('circle',{cx:x-s-r-2,cy:y,r,stroke:'#555','stroke-width':'1.4',fill:'#fff'});
+      line(x,y,x-s,y);
+      line(x-s,y-w,x,y); line(x-s,y+w,x,y);
+      line(x-s,y-w,x-s,y+w);
+    }
+  }
+
+  const U  = box('eUser');
+  const C  = box('eContent');
+  const PR = box('eProgress');
+  const TR = box('eTrophy');
+  const SE = box('eSession');
+
+  /* ════════════════════════════════════════
+     1. USER (bottom) ──── records ──── PROGRESS (top)
+        1 : N
+  ════════════════════════════════════════ */
+  const up_x = U.b.x;
+  line(up_x, U.b.y, up_x, PR.t.y);
+  one(up_x, U.b.y, 'down');
+  zeroMany(up_x, PR.t.y, 'up');
+  lbl(up_x + 6, (U.b.y + PR.t.y)/2 - 4, 'records');
+
+  /* ════════════════════════════════════════
+     2. USER (right) ──── earns ──── TROPHY (top)
+        1 : N  (elbow: right → down)
+  ════════════════════════════════════════ */
+  const mid_ut_y = U.r.y;
+  pathD(`M ${U.r.x} ${mid_ut_y} H ${TR.t.x} V ${TR.t.y}`);
+  one(U.r.x, mid_ut_y, 'right');
+  zeroMany(TR.t.x, TR.t.y, 'up');
+  lbl(U.r.x + (TR.t.x - U.r.x)/2 - 14, mid_ut_y - 6, 'earns');
+
+  /* ════════════════════════════════════════
+     3. USER (top-right) ──── views ──── CONTENT (left)
+        1 : N  (elbow: up → right)
+  ════════════════════════════════════════ */
+  const u_top_x = U.t.x + 30;
+  const c_left_y = C.l.y;
+  pathD(`M ${u_top_x} ${U.t.y} V ${c_left_y} H ${C.l.x}`);
+  one(u_top_x, U.t.y, 'up');
+  zeroMany(C.l.x, c_left_y, 'left');
+  lbl(u_top_x + 8, U.t.y - 8, 'views');
+
+  /* ════════════════════════════════════════
+     4. USER (bottom-right) ──── has ──── SESSION (left)
+        1 : N  (elbow)
+  ════════════════════════════════════════ */
+  const u_br_x = U.r.x;
+  const u_br_y = U.r.y + 40;
+  pathD(`M ${u_br_x} ${u_br_y} H ${SE.l.x}`);
+  one(u_br_x, u_br_y, 'right');
+  zeroMany(SE.l.x, SE.l.y, 'left');
+  lbl(u_br_x + (SE.l.x - u_br_x)/2 - 10, u_br_y - 6, 'has');
+
+  /* ════════════════════════════════════════
+     5. PROGRESS (right) ──── linked by ──── TROPHY (left)
+        (same clerkId — dashed reference line)
+  ════════════════════════════════════════ */
+  line(PR.r.x, PR.r.y, TR.l.x, TR.l.y, true);
+  lbl((PR.r.x + TR.l.x)/2 - 20, PR.r.y - 6, 'same user (clerkId)');
+
+  /* ════════════════════════════════════════
+     6. CONTENT (bottom) ──── categorises ──── PROGRESS (right-top)
+        (content type maps to activityType — dashed)
+  ════════════════════════════════════════ */
+  const c_b_x = C.b.x - 20;
+  const pr_t_x = PR.t.x + 40;
+  pathD(`M ${c_b_x} ${C.b.y} V ${PR.t.y - 20} H ${pr_t_x} V ${PR.t.y}`);
+  lbl(c_b_x + 6, C.b.y + 20, 'categorises');
+
+});
+</script>
+
+</body>
+</html>

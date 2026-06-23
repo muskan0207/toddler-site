@@ -1,0 +1,67 @@
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:36:11"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:36:11"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-17 13:36:11"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-17 13:36:11"}
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:37:33"}
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:39:04"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:39:04"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-17 13:39:04"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-17 13:39:04"}
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:54:12"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:54:12"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-17 13:54:12"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-17 13:54:12"}
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:54:33"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:54:33"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-17 13:54:33"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-17 13:54:33"}
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:54:48"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:54:48"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-17 13:54:48"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-17 13:54:48"}
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:55:04"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:55:04"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-17 13:55:04"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-17 13:55:04"}
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:55:20"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:55:20"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-17 13:55:20"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-17 13:55:20"}
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 13:55:45"}
+{"level":"warn","message":"Notice: Environment variable CLERK_SECRET_KEY is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 14:52:06"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-17 14:52:06"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-17 14:52:06"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-17 14:52:06"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-18 09:56:26"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-18 09:56:26"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-18 09:56:26"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-18 10:38:13"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-18 10:38:13"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-18 10:38:13"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-21 13:35:52"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-21 13:35:52"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-21 13:35:52"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-04-21 17:41:52"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-04-21 17:41:52"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-04-21 17:41:52"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-05-17 00:30:25"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-05-17 00:30:25"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-05-17 00:30:25"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-05-17 00:32:40"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-05-17 00:32:40"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-05-17 00:32:40"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-05-17 21:41:48"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-05-17 21:41:48"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-05-17 21:41:48"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-05-17 23:08:19"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-05-17 23:08:19"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-05-17 23:08:19"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-05-18 10:47:15"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-05-18 10:47:15"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-05-18 10:47:15"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-05-18 12:39:57"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-05-18 12:39:57"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-05-18 12:39:57"}
+{"level":"warn","message":"Notice: Environment variable CLERK_WEBHOOK_SECRET is missing. Webhooks may not work locally.","service":"funbrain-backend","timestamp":"2026-06-23 14:00:36"}
+{"level":"info","message":"MongoDB Connected: 127.0.0.1","service":"funbrain-backend","timestamp":"2026-06-23 14:00:36"}
+{"level":"info","message":"Server is running on port 5000 in development mode","service":"funbrain-backend","timestamp":"2026-06-23 14:00:36"}

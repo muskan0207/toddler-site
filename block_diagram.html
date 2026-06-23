@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Funbrain Block Diagram</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Times New Roman', serif;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── DIAGRAM WRAPPER ── */
+  .diagram {
+    position: relative;
+    width: 780px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── TOP BOXES ROW ── */
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 10px;
+    margin-bottom: 0;
+  }
+
+  .box {
+    background: #d6e8f7;
+    border: 2px solid #7ab0d4;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    min-width: 110px;
+    color: #111;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SVG ARROWS ── */
+  svg.arrows {
+    width: 100%;
+    overflow: visible;
+    display: block;
+  }
+
+  /* ── CLOUD ── */
+  .cloud-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+  }
+
+  .cloud {
+    position: relative;
+    width: 160px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* cloud shape via SVG background */
+  .cloud svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  .cloud-label {
+    position: relative;
+    z-index: 1;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: 0.5px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* ── VERTICAL ARROW ── */
+  .v-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .v-line { width: 2px; height: 30px; background: #333; }
+  .v-head {
+    width: 0; height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 11px solid #333;
+  }
+
+  /* ── MAIN APP BLOCK ── */
+  .app-block {
+    width: 100%;
+    background: #ffe8cc;
+    border: 2.5px solid #e8a020;
+    border-radius: 4px;
+    padding: 22px 20px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 900;
+    color: #111;
+    letter-spacing: 1px;
+    margin-top: 0;
+  }
+
+  /* ── CAPTION ── */
+  .caption {
+    margin-top: 28px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111;
+    font-family: 'Times New Roman', serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="diagram">
+
+  <!-- TOP BOXES -->
+  <div class="top-row" id="top-row">
+    <div class="box" id="b1">CHILD<br/>USER</div>
+    <div class="box" id="b2">PARENT<br/>USER</div>
+    <div class="box" id="b3">CLERK<br/>AUTH</div>
+    <div class="box" id="b4">YOUTUBE<br/>API</div>
+    <div class="box" id="b5">CONTENT<br/>ADMIN</div>
+  </div>
+
+  <!-- SVG ARROWS from boxes to cloud -->
+  <svg class="arrows" id="arrow-svg" height="120"></svg>
+
+  <!-- CLOUD: MongoDB -->
+  <div class="cloud-wrap">
+    <div class="cloud" id="cloud">
+      <svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="
+          M 55,75
+          Q 20,75 20,52
+          Q 20,34 38,30
+          Q 38,10 58,10
+          Q 70,10 76,20
+          Q 82,8  96,8
+          Q 118,8 118,30
+          Q 136,32 136,52
+          Q 136,75 100,75
+          Z
+        " fill="#c8e6c0" stroke="#7ab87a" stroke-width="2"/>
+      </svg>
+      <div class="cloud-label">MONGODB<br/>(DATABASE)</div>
+    </div>
+  </div>
+
+  <!-- Arrow cloud → app -->
+  <div class="v-arrow">
+    <div class="v-line"></div>
+    <div class="v-head"></div>
+  </div>
+
+  <!-- MAIN APP BLOCK -->
+  <div class="app-block">FUNBRAIN APP</div>
+
+</div>
+
+<p class="caption">Figure: Block Diagram of Funbrain</p>
+
+<script>
+  window.addEventListener('load', () => {
+    const svg    = document.getElementById('arrow-svg');
+    const diag   = document.querySelector('.diagram');
+    const cloud  = document.getElementById('cloud');
+    const dRect  = diag.getBoundingClientRect();
+    const cRect  = cloud.getBoundingClientRect();
+
+    // cloud top-center relative to diagram
+    const cloudX = cRect.left - dRect.left + cRect.width / 2;
+    const cloudY = cRect.top  - dRect.top;
+
+    const boxes = ['b1','b2','b3','b4','b5'];
+    boxes.forEach(id => {
+      const b = document.getElementById(id).getBoundingClientRect();
+      const bx = b.left - dRect.left + b.width / 2;
+      const by = b.top  - dRect.top  + b.height;
+
+      // line
+      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1', bx);
+      line.setAttribute('y1', by);
+      line.setAttribute('x2', cloudX);
+      line.setAttribute('y2', cloudY);
+      line.setAttribute('stroke', '#333');
+      line.setAttribute('stroke-width', '1.8');
+      line.setAttribute('marker-end', 'url(#arr)');
+      svg.appendChild(line);
+    });
+
+    // arrowhead marker
+    const defs   = document.createElementNS('http://www.w3.org/2000/svg','defs');
+    const marker = document.createElementNS('http://www.w3.org/2000/svg','marker');
+    marker.setAttribute('id','arr');
+    marker.setAttribute('markerWidth','8');
+    marker.setAttribute('markerHeight','8');
+    marker.setAttribute('refX','4');
+    marker.setAttribute('refY','4');
+    marker.setAttribute('orient','auto');
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d','M0,0 L0,8 L8,4 z');
+    path.setAttribute('fill','#333');
+    marker.appendChild(path);
+    defs.appendChild(marker);
+    svg.insertBefore(defs, svg.firstChild);
+  });
+</script>
+
+</body>
+</html>

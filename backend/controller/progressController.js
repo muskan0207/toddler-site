@@ -1,106 +1,85 @@
 import Progress from '../models/Progress.js';
+import catchAsync from '../utils/catchAsync.js';
+import AppError from '../utils/AppError.js';
+import logger from '../utils/logger.js';
 
 // Save new game/quiz progress
-export const saveProgress = async (req, res) => {
-  try {
-    const { activityType, score, accuracy, timeSpent, metadata } = req.body;
-    
-    // Using Clerk's req.auth which should be populated by requireAuth middleware
-    const clerkId = req.auth?.userId; 
-    
-    if (!clerkId) {
-      return res.status(401).json({ success: false, message: 'Unauthorized: No clerk user ID found' });
-    }
+export const saveProgress = catchAsync(async (req, res, next) => {
+  const { activityType, score, accuracy, timeSpent, metadata } = req.body;
+  const clerkId = req.auth?.userId;
 
-    if (!activityType || score === undefined) {
-       return res.status(400).json({ success: false, message: 'activityType and score are required' });
-    }
-
-    const newProgress = new Progress({
-      clerkId,
-      activityType,
-      score,
-      accuracy,
-      timeSpent,
-      metadata
-    });
-
-    await newProgress.save();
-
-    res.status(201).json({
-      success: true,
-      data: newProgress,
-      message: 'Progress saved successfully'
-    });
-  } catch (error) {
-    console.error('Save progress error:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Failed to save progress'
-    });
+  if (!clerkId) {
+    return next(new AppError('Unauthorized: No clerk user ID found', 401));
   }
-};
+
+  if (!activityType || score === undefined) {
+    return next(new AppError('activityType and score are required', 400));
+  }
+
+  const newProgress = await Progress.create({
+    clerkId,
+    activityType,
+    score,
+    accuracy,
+    timeSpent,
+    metadata
+  });
+
+  logger.info(`Progress saved for user ${clerkId}: ${activityType}`);
+
+  res.status(201).json({
+    success: true,
+    data: newProgress,
+    message: 'Progress saved successfully'
+  });
+});
 
 // Retrieve progress history
-export const getProgressHistory = async (req, res) => {
-  try {
-    const clerkId = req.auth?.userId;
-    const { activityType, limit = 20 } = req.query;
-    
-    if (!clerkId) {
-      return res.status(401).json({ success: false, message: 'Unauthorized' });
-    }
+export const getProgressHistory = catchAsync(async (req, res, next) => {
+  const clerkId = req.auth?.userId;
+  const { activityType, limit = 20 } = req.query;
 
-    const filter = { clerkId };
-    if (activityType) {
-       filter.activityType = activityType;
-    }
-
-    const history = await Progress.find(filter)
-      .sort({ createdAt: -1 })
-      .limit(parseInt(limit));
-
-    res.status(200).json({
-      success: true,
-      data: history
-    });
-
-  } catch (error) {
-    console.error('Get progress history error:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Failed to retrieve progress history'
-    });
+  if (!clerkId) {
+    return next(new AppError('Unauthorized', 401));
   }
-};
+
+  const filter = { clerkId };
+  if (activityType) {
+    filter.activityType = activityType;
+  }
+
+  const history = await Progress.find(filter)
+    .sort({ createdAt: -1 })
+    .limit(parseInt(limit));
+
+  res.status(200).json({
+    success: true,
+    data: history
+  });
+});
 
 // Retrieve aggregated stats for parental dashboard
-export const getProgressStats = async (req, res) => {
-  try {
-     const clerkId = req.auth?.userId;
-     if (!clerkId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+export const getProgressStats = catchAsync(async (req, res, next) => {
+  const clerkId = req.auth?.userId;
+  if (!clerkId) return next(new AppError('Unauthorized', 401));
 
-     // Basic aggregation: total score, games played, average accuracy
-     const stats = await Progress.aggregate([
-       { $match: { clerkId: clerkId } },
-       {
-         $group: {
-           _id: "$activityType",
-           totalPlays: { $sum: 1 },
-           highestScore: { $max: "$score" },
-           averageScore: { $avg: "$score" },
-           averageAccuracy: { $avg: "$accuracy" },
-           totalTimeSpent: { $sum: "$timeSpent" }
-         }
-       }
-     ]);
+  // Basic aggregation: total score, games played, average accuracy
+  const stats = await Progress.aggregate([
+    { $match: { clerkId: clerkId } },
+    {
+      $group: {
+        _id: "$activityType",
+        totalPlays: { $sum: 1 },
+        highestScore: { $max: "$score" },
+        averageScore: { $avg: "$score" },
+        averageAccuracy: { $avg: "$accuracy" },
+        totalTimeSpent: { $sum: "$timeSpent" }
+      }
+    }
+  ]);
 
-     res.status(200).json({
-       success: true,
-       data: stats
-     });
-  } catch(error) {
-    console.error('Get stats error:', error);
-    res.status(500).json({ success: false, message: 'Failed to generate stats' });
-  }
-};
+  res.status(200).json({
+    success: true,
+    data: stats
+  });
+});

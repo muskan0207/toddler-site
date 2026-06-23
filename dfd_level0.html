@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Funbrain DFD Level-0</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Times New Roman', serif;
+    background: #fff;
+    padding: 30px 20px 50px;
+  }
+  h2 {
+    font-size: 15px; font-weight: 900; color: #111;
+    margin-bottom: 2px; letter-spacing: 0.5px;
+    font-family: 'Times New Roman', serif;
+  }
+  .sub {
+    font-size: 12px; color: #555; margin-bottom: 20px;
+    font-family: 'Times New Roman', serif; font-style: italic;
+  }
+  svg { display: block; margin: 0 auto; }
+
+  /* external entity rectangle */
+  .ext-rect { fill: #d6e8f7; stroke: #7ab0d4; stroke-width: 2; }
+  .ext-text { font-family: 'Times New Roman', serif; font-size: 12px; font-weight: 700;
+              fill: #111; text-anchor: middle; dominant-baseline: middle; }
+
+  /* central process circle */
+  .proc-circle { fill: #fff8ee; stroke: #d4a030; stroke-width: 2.5; }
+  .proc-text   { font-family: 'Times New Roman', serif; font-size: 13px; font-weight: 700;
+                 fill: #111; text-anchor: middle; dominant-baseline: middle; }
+  .proc-sub    { font-family: 'Times New Roman', serif; font-size: 10px;
+                 fill: #555; text-anchor: middle; dominant-baseline: middle; font-style: italic; }
+
+  /* arrows */
+  .arr { stroke: #333; stroke-width: 1.5; fill: none; }
+
+  /* flow labels */
+  .fl { font-family: 'Times New Roman', serif; font-size: 10px; fill: #222; text-anchor: middle; }
+
+  .caption {
+    text-align: center; margin-top: 14px;
+    font-size: 12px; font-weight: 700;
+    font-family: 'Times New Roman', serif; color: #111;
+  }
+</style>
+</head>
+<body>
+
+<h2>5.5.1 DFD Level-0 Diagram</h2>
+<p class="sub">Context Diagram — Funbrain Application</p>
+
+<svg width="860" height="780" viewBox="0 0 860 780">
+<defs>
+  <!-- normal arrowhead -->
+  <marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+  </marker>
+  <!-- reverse arrowhead (for return flows) -->
+  <marker id="arr2" markerWidth="9" markerHeight="9" refX="1" refY="3" orient="auto">
+    <path d="M9,0 L9,6 L0,3 z" fill="#333"/>
+  </marker>
+</defs>
+
+<!-- ══════════════════════════════════════════════
+     CENTRAL PROCESS — FUNBRAIN SYSTEM
+     cx=430, cy=390, r=100
+══════════════════════════════════════════════ -->
+<circle class="proc-circle" cx="430" cy="390" r="100"/>
+<text class="proc-text" x="430" y="378">FUNBRAIN</text>
+<text class="proc-text" x="430" y="396">SYSTEM</text>
+<text class="proc-sub"  x="430" y="416">Process 0</text>
+
+<!-- ══════════════════════════════════════════════
+     EXTERNAL ENTITY 1 — USER
+     top-left: x=60, y=60, w=130, h=50
+══════════════════════════════════════════════ -->
+<rect class="ext-rect" x="40" y="50" width="140" height="52" rx="4"/>
+<text class="ext-text" x="110" y="76">USER</text>
+
+<!-- ══════════════════════════════════════════════
+     EXTERNAL ENTITY 2 — PARENT
+     bottom-left: x=60, y=660
+══════════════════════════════════════════════ -->
+<rect class="ext-rect" x="40" y="660" width="140" height="52" rx="4"/>
+<text class="ext-text" x="110" y="686">PARENT</text>
+
+<!-- ══════════════════════════════════════════════
+     EXTERNAL ENTITY 3 — CLERK AUTH
+     top-right: x=660, y=60
+══════════════════════════════════════════════ -->
+<rect class="ext-rect" x="660" y="50" width="160" height="52" rx="4"/>
+<text class="ext-text" x="740" y="76">CLERK AUTH</text>
+
+<!-- ══════════════════════════════════════════════
+     EXTERNAL ENTITY 4 — YOUTUBE API
+     bottom-right: x=660, y=660
+══════════════════════════════════════════════ -->
+<rect class="ext-rect" x="660" y="660" width="160" height="52" rx="4"/>
+<text class="ext-text" x="740" y="686">YOUTUBE API</text>
+
+<!-- ══════════════════════════════════════════════
+     EXTERNAL ENTITY 5 — MONGODB
+     bottom-center: x=340, y=700
+══════════════════════════════════════════════ -->
+<rect class="ext-rect" x="320" y="700" width="220" height="52" rx="4"/>
+<text class="ext-text" x="430" y="726">MONGODB DATABASE</text>
+
+<!-- ══════════════════════════════════════════════
+     FLOWS: USER ↔ FUNBRAIN SYSTEM
+══════════════════════════════════════════════ -->
+
+<!-- USER → SYSTEM: Login / Register credentials -->
+<line class="arr" x1="180" y1="82" x2="336" y2="316" marker-end="url(#arr)"/>
+<text class="fl" x="228" y="178">Login / Register</text>
+<text class="fl" x="228" y="190">credentials</text>
+
+<!-- SYSTEM → USER: Auth token / Home page -->
+<line class="arr" x1="332" y1="322" x2="176" y2="88" marker-end="url(#arr)"/>
+<text class="fl" x="168" y="230">Auth token /</text>
+<text class="fl" x="168" y="242">Home page</text>
+
+<!-- USER → SYSTEM: Activity input (quiz ans, game play) -->
+<line class="arr" x1="180" y1="96" x2="334" y2="340" marker-end="url(#arr)"/>
+<text class="fl" x="100" y="290">Activity input</text>
+<text class="fl" x="100" y="302">(quiz / game)</text>
+
+<!-- SYSTEM → USER: Content / scores / trophies -->
+<line class="arr" x1="330" y1="346" x2="174" y2="102" marker-end="url(#arr)"/>
+<text class="fl" x="60" y="340">Content / Scores</text>
+<text class="fl" x="60" y="352">/ Trophies</text>
+
+<!-- ══════════════════════════════════════════════
+     FLOWS: PARENT ↔ FUNBRAIN SYSTEM
+══════════════════════════════════════════════ -->
+
+<!-- PARENT → SYSTEM: PIN / control settings -->
+<line class="arr" x1="180" y1="672" x2="336" y2="464" marker-end="url(#arr)"/>
+<text class="fl" x="196" y="590">PIN / Content</text>
+<text class="fl" x="196" y="602">restrictions</text>
+
+<!-- SYSTEM → PARENT: Quiz history / stats -->
+<line class="arr" x1="332" y1="470" x2="176" y2="678" marker-end="url(#arr)"/>
+<text class="fl" x="100" y="530">Quiz history /</text>
+<text class="fl" x="100" y="542">Progress stats</text>
+
+<!-- ══════════════════════════════════════════════
+     FLOWS: CLERK AUTH ↔ FUNBRAIN SYSTEM
+══════════════════════════════════════════════ -->
+
+<!-- SYSTEM → CLERK: Auth request -->
+<line class="arr" x1="524" y1="316" x2="664" y2="88" marker-end="url(#arr)"/>
+<text class="fl" x="636" y="178">Auth request /</text>
+<text class="fl" x="636" y="190">Webhook event</text>
+
+<!-- CLERK → SYSTEM: JWT token / user data -->
+<line class="arr" x1="660" y1="94" x2="528" y2="322" marker-end="url(#arr)"/>
+<text class="fl" x="700" y="240">JWT token /</text>
+<text class="fl" x="700" y="252">User profile</text>
+
+<!-- ══════════════════════════════════════════════
+     FLOWS: YOUTUBE API ↔ FUNBRAIN SYSTEM
+══════════════════════════════════════════════ -->
+
+<!-- SYSTEM → YOUTUBE: Video fetch request -->
+<line class="arr" x1="524" y1="464" x2="664" y2="668" marker-end="url(#arr)"/>
+<text class="fl" x="660" y="540">Video fetch</text>
+<text class="fl" x="660" y="552">request</text>
+
+<!-- YOUTUBE → SYSTEM: Video list / metadata -->
+<line class="arr" x1="660" y1="674" x2="528" y2="470" marker-end="url(#arr)"/>
+<text class="fl" x="740" y="600">Video list /</text>
+<text class="fl" x="740" y="612">metadata</text>
+
+<!-- ══════════════════════════════════════════════
+     FLOWS: MONGODB ↔ FUNBRAIN SYSTEM
+══════════════════════════════════════════════ -->
+
+<!-- SYSTEM → MONGODB: Write user/progress/trophy -->
+<line class="arr" x1="400" y1="490" x2="390" y2="700" marker-end="url(#arr)"/>
+<text class="fl" x="330" y="600">Write: user /</text>
+<text class="fl" x="330" y="612">progress / trophy</text>
+
+<!-- MONGODB → SYSTEM: Read stored data -->
+<line class="arr" x1="460" y1="700" x2="470" y2="490" marker-end="url(#arr)"/>
+<text class="fl" x="530" y="620">Read: profile /</text>
+<text class="fl" x="530" y="632">history / content</text>
+
+</svg>
+
+<p class="caption">Figure 5.5.1 DFD Level-0 (Context Diagram) — Funbrain Application</p>
+
+</body>
+</html>
